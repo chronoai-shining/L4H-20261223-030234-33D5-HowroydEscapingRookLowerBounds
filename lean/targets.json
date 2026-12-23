@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-030234-33D5-HowroydEscapingRookLowerBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "561f629fd502b1ed1290c8ab7ae6a100cab53d6dac95eb4e117483dbb8e71c13",
+      "source": {
+        "revision": "a77fc0046e984855ddff8c8a2e5399f608a10957",
+        "path": "README.md",
+        "sha256": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581",
+        "authors": [
+          "Andrew Howroyd"
+        ],
+        "locator": "OEIS A335445, revision 70, lines 3 to 4, 15 and 18, the three construction bounds",
+        "prior_credit": "Andrew Howroyd supplied the bounds and linked construction in November 2026 for Nicholas Tran's sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nFor $k=\\lfloor n/3\\rfloor$ put\n$$B(n)=\\begin{cases}2k(3k+1)&n=3k,\\\\6k^2+6k+1&n=3k+1,\\\\(2k+1)(3k+4)&n=3k+2.\\end{cases}$$\nThe reported construction gives $a(n)\\ge B(n)$ for every positive integer $n$.",
+          "title": "Howroyd’s three lower bounds for rooks with escape paths",
+          "value": "The lower bounds give a construction target in each residue class, independently of the open optimality question."
+        },
+        "zh": {
+          "statement": "在 $n\\times n$ 棋盘上，每格至多放一个车。逐个检查每个车，检查时其余车都不动。被检查的车必须能每步走到一个共边的空格，经过若干步到达边界。途中允许转弯，原本就在边界上的车可以直接离开。记可放置的车数的最大值为 $a(n)$。\n\n取 $k=\\lfloor n/3\\rfloor$，令\n$$B(n)=\\begin{cases}2k(3k+1)&n=3k,\\\\6k^2+6k+1&n=3k+1,\\\\(2k+1)(3k+4)&n=3k+2.\\end{cases}$$\n原文的构造给出下界，对每个正整数 $n$ 都有 $a(n)\\ge B(n)$。",
+          "title": "Howroyd 对可单独离开棋盘的车数给出的三类下界",
+          "value": "三类下界给出各余数情形可以达到的放置数量，即使最优性尚未确定也可单独检验。"
+        }
+      }
+    }
+  }
 }
