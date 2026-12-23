@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n X n chessboard",
+      "id": "board",
+      "lean_fragment": "Fin n × Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of rooks",
+      "id": "rooks",
+      "lean_fragment": "Finset (EscapeCell n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each rook",
+      "id": "single",
+      "lean_fragment": "∀ p ∈ s, ∃ q : EscapeCell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to an edge",
+      "id": "edge",
+      "lean_fragment": "escapeEdge q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a path",
+      "id": "step",
+      "lean_fragment": "Relation.ReflTransGen (fun x y => escapeAdjacent x y ∧ y ∉ s) p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "without requiring another rook to move",
+      "id": "fixed",
+      "lean_fragment": "y ∉ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maximum number of rooks",
+      "id": "attain",
+      "lean_fragment": "escapeLegal s ∧ s.card = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maximum number of rooks",
+      "id": "maximum",
+      "lean_fragment": "escapeLegal t → t.card ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3*k) >= 2*k*(3*k + 1)",
+      "id": "multiple",
+      "lean_fragment": "if n % 3 = 0 then 2 * k * (3 * k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3*k+1) >= 6*k^2 + 6*k + 1",
+      "id": "one",
+      "lean_fragment": "if n % 3 = 1 then 6 * k ^ 2 + 6 * k + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3*k+2) >= (2*k + 1)*(3*k + 4)",
+      "id": "two",
+      "lean_fragment": "else (2 * k + 1) * (3 * k + 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3*k)",
+      "id": "quotient",
+      "lean_fragment": "let k := n / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n X n chessboard",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3*k) >=",
+      "id": "lower",
+      "lean_fragment": "escapePrediction n ≤ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a77fc0046e984855ddff8c8a2e5399f608a10957",
+  "reading": {
+    "en": {
+      "contribution": "The lower bounds give a construction target in each residue class, independently of the open optimality question.",
+      "credit": "Andrew Howroyd supplied the bounds and linked construction in November 2026 for Nicholas Tran's sequence.",
+      "motivation": "How many squares can be occupied while preserving an exit for every rook?",
+      "statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nFor $k=\\lfloor n/3\\rfloor$ put\n$$B(n)=\\begin{cases}2k(3k+1)&n=3k,\\\\6k^2+6k+1&n=3k+1,\\\\(2k+1)(3k+4)&n=3k+2.\\end{cases}$$\nThe reported construction gives $a(n)\\ge B(n)$ for every positive integer $n$.",
+      "title": "Howroyd’s three lower bounds for rooks with escape paths"
+    },
+    "zh": {
+      "contribution": "三类下界给出各余数情形可以达到的放置数量，即使最优性尚未确定也可单独检验。",
+      "credit": "Andrew Howroyd 于 2026 年 11 月为 Nicholas Tran 的数列补充下界和构造说明。",
+      "motivation": "保留每个车的离开路线时，至少能放下多少个车？",
+      "statement": "在 $n\\times n$ 棋盘上，每格至多放一个车。逐个检查每个车，检查时其余车都不动。被检查的车必须能每步走到一个共边的空格，经过若干步到达边界。途中允许转弯，原本就在边界上的车可以直接离开。记可放置的车数的最大值为 $a(n)$。\n\n取 $k=\\lfloor n/3\\rfloor$，令\n$$B(n)=\\begin{cases}2k(3k+1)&n=3k,\\\\6k^2+6k+1&n=3k+1,\\\\(2k+1)(3k+4)&n=3k+2.\\end{cases}$$\n原文的构造给出下界，对每个正整数 $n$ 都有 $a(n)\\ge B(n)$。",
+      "title": "Howroyd 对可单独离开棋盘的车数给出的三类下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-030234-33D5-HowroydEscapingRookLowerBounds",
+  "review_scope": {
+    "boundary_cases": "For k equal to zero only the cases with sides one and two are present. The multiple of three case starts at side three.",
+    "correspondence": {
+      "conclusion": "The maximum is at least the corresponding construction value.",
+      "correspondence": "A finite set records occupied cells. Unit steps along rows and columns allow every rook path, including paths with turns. The reflexive transitive closure allows zero steps at the boundary. Every destination of a nonempty step is outside the occupied set. Any successful route can be shortened to avoid revisiting the start. The maximum includes an attaining board and comparison with every legal board. For k equal to zero only the cases with sides one and two are present. The multiple of three case starts at side three.",
+      "definitions": "The side length $n$ is a positive integer. Paths may share empty squares because rooks are tested one at a time. The occupied squares may be disconnected.",
+      "hypotheses": "Every positive integer side length, including one.",
+      "reviewer": "site-review-IMQZmfFVpPIz4QRDZ02PMGw4m8BwlkbVmF6tBZ81UGg",
+      "scope": "For k equal to zero only the cases with sides one and two are present. The multiple of three case starts at side three.",
+      "source_statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nFor $k=\\lfloor n/3\\rfloor$ put\n$$B(n)=\\begin{cases}2k(3k+1)&n=3k,\\\\6k^2+6k+1&n=3k+1,\\\\(2k+1)(3k+4)&n=3k+2.\\end{cases}$$\nThe reported construction gives $a(n)\\ge B(n)$ for every positive integer $n$."
+    },
+    "dependencies": "Finite grids, finite sets, closure under paths, natural number arithmetic.",
+    "domains": "The side length $n$ is a positive integer. Paths may share empty squares because rooks are tested one at a time. The occupied squares may be disconnected.",
+    "nonvacuity": "The empty board is legal and the set of placements is finite. At side one the single rook can exit immediately.",
+    "preparer": "site-publication-a77fc0046e984855ddff8c8a2e5399f608a10957",
+    "reviewer": "site-review-IMQZmfFVpPIz4QRDZ02PMGw4m8BwlkbVmF6tBZ81UGg",
+    "source_sha256": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581",
+    "target_digest": "561f629fd502b1ed1290c8ab7ae6a100cab53d6dac95eb4e117483dbb8e71c13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "locator": "OEIS A335445, revision 70, lines 3 to 4, 15 and 18, the three construction bounds",
+    "path": "README.md",
+    "prior_credit": "Andrew Howroyd supplied the bounds and linked construction in November 2026 for Nicholas Tran's sequence.",
+    "revision": "a77fc0046e984855ddff8c8a2e5399f608a10957",
+    "sha256": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581"
+  },
+  "source_digest": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581",
+  "sources": {
+    "README.md": {
+      "sha256": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Logic.Relation\n\nabbrev EscapeCell (n : ℕ) := Fin n × Fin n\n\ndef escapeAdjacent {n : ℕ} (p q : EscapeCell n) : Prop :=\n  (p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)) ∨\n  (p.2 = q.2 ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val))\n\ndef escapeEdge {n : ℕ} (p : EscapeCell n) : Prop :=\n  p.1.val = 0 ∨ p.2.val = 0 ∨ p.1.val + 1 = n ∨ p.2.val + 1 = n\n\ndef escapeLegal {n : ℕ} (s : Finset (EscapeCell n)) : Prop :=\n  ∀ p ∈ s, ∃ q : EscapeCell n, escapeEdge q ∧\n    Relation.ReflTransGen (fun x y => escapeAdjacent x y ∧ y ∉ s) p q\n\ndef escapeMaximum (n m : ℕ) : Prop :=\n  (∃ s : Finset (EscapeCell n), escapeLegal s ∧ s.card = m) ∧\n    ∀ t : Finset (EscapeCell n), escapeLegal t → t.card ≤ m\n\ndef escapePrediction (n : ℕ) : ℕ :=\n  let k := n / 3\n  if n % 3 = 0 then 2 * k * (3 * k + 1)\n  else if n % 3 = 1 then 6 * k ^ 2 + 6 * k + 1\n  else (2 * k + 1) * (3 * k + 4)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∃ m : ℕ, escapeMaximum n m ∧ escapePrediction n ≤ m\n",
+    "state": "preparing",
+    "target_digest": "561f629fd502b1ed1290c8ab7ae6a100cab53d6dac95eb4e117483dbb8e71c13"
+  },
+  "target_id": "proposition"
+}
