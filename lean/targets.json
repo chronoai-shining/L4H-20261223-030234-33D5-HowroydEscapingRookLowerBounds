@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "561f629fd502b1ed1290c8ab7ae6a100cab53d6dac95eb4e117483dbb8e71c13",
-      "source": {
-        "revision": "a77fc0046e984855ddff8c8a2e5399f608a10957",
-        "path": "README.md",
-        "sha256": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581",
-        "authors": [
-          "Andrew Howroyd"
-        ],
-        "locator": "OEIS A335445, revision 70, lines 3 to 4, 15 and 18, the three construction bounds",
-        "prior_credit": "Andrew Howroyd supplied the bounds and linked construction in November 2026 for Nicholas Tran's sequence."
-      },
       "reading": {
         "en": {
           "statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nFor $k=\\lfloor n/3\\rfloor$ put\n$$B(n)=\\begin{cases}2k(3k+1)&n=3k,\\\\6k^2+6k+1&n=3k+1,\\\\(2k+1)(3k+4)&n=3k+2.\\end{cases}$$\nThe reported construction gives $a(n)\\ge B(n)$ for every positive integer $n$.",
@@ -35,7 +23,43 @@
           "title": "Howroyd 对可单独离开棋盘的车数给出的三类下界",
           "value": "三类下界给出各余数情形可以达到的放置数量，即使最优性尚未确定也可单独检验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For k equal to zero only the cases with sides one and two are present. The multiple of three case starts at side three.",
+        "correspondence": {
+          "conclusion": "The maximum is at least the corresponding construction value.",
+          "correspondence": "A finite set records occupied cells. Unit steps along rows and columns allow every rook path, including paths with turns. The reflexive transitive closure allows zero steps at the boundary. Every destination of a nonempty step is outside the occupied set. Any successful route can be shortened to avoid revisiting the start. The maximum includes an attaining board and comparison with every legal board. For k equal to zero only the cases with sides one and two are present. The multiple of three case starts at side three.",
+          "definitions": "The side length $n$ is a positive integer. Paths may share empty squares because rooks are tested one at a time. The occupied squares may be disconnected.",
+          "hypotheses": "Every positive integer side length, including one.",
+          "reviewer": "site-review-IMQZmfFVpPIz4QRDZ02PMGw4m8BwlkbVmF6tBZ81UGg",
+          "scope": "For k equal to zero only the cases with sides one and two are present. The multiple of three case starts at side three.",
+          "source_statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nFor $k=\\lfloor n/3\\rfloor$ put\n$$B(n)=\\begin{cases}2k(3k+1)&n=3k,\\\\6k^2+6k+1&n=3k+1,\\\\(2k+1)(3k+4)&n=3k+2.\\end{cases}$$\nThe reported construction gives $a(n)\\ge B(n)$ for every positive integer $n$."
+        },
+        "dependencies": "Finite grids, finite sets, closure under paths, natural number arithmetic.",
+        "domains": "The side length $n$ is a positive integer. Paths may share empty squares because rooks are tested one at a time. The occupied squares may be disconnected.",
+        "evidence": {
+          "audit_sha256": "037b61906bc80fefbed0d32c2409b2c191ab9b15ee58e418258652135ebe1002",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe7a1e6e4ebec65170b3a79069d345b820efafab091837f9feae15160c30d687"
+        },
+        "nonvacuity": "The empty board is legal and the set of placements is finite. At side one the single rook can exit immediately.",
+        "preparer": "site-publication-a77fc0046e984855ddff8c8a2e5399f608a10957",
+        "reviewer": "site-review-IMQZmfFVpPIz4QRDZ02PMGw4m8BwlkbVmF6tBZ81UGg",
+        "source_sha256": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581",
+        "target_digest": "561f629fd502b1ed1290c8ab7ae6a100cab53d6dac95eb4e117483dbb8e71c13"
+      },
+      "source": {
+        "authors": [
+          "Andrew Howroyd"
+        ],
+        "locator": "OEIS A335445, revision 70, lines 3 to 4, 15 and 18, the three construction bounds",
+        "path": "README.md",
+        "prior_credit": "Andrew Howroyd supplied the bounds and linked construction in November 2026 for Nicholas Tran's sequence.",
+        "revision": "a77fc0046e984855ddff8c8a2e5399f608a10957",
+        "sha256": "a399ec8deab3f391c454cc7ba975df33e5b06f42e46e8828e46882e0c786b581"
+      },
+      "state": "ready",
+      "target_digest": "561f629fd502b1ed1290c8ab7ae6a100cab53d6dac95eb4e117483dbb8e71c13"
     }
   }
 }
